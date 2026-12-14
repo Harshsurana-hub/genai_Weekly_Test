@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>NovaPay HR Manual — RAG Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Document & Assessment Controls">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">NP</div>
+        <div>
+          <h1 class="brand-title">NovaPay RAG</h1>
+          <p class="brand-subtitle">HR &amp; Benefits Manual</p>
+        </div>
+      </div>
+
+      <section class="status-card" aria-label="Knowledge Base Status">
+        <div class="status-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Loading index...</span>
+        </div>
+        <dl class="meta-list">
+          <div>
+            <dt>Source</dt>
+            <dd id="meta-pdf">—</dd>
+          </div>
+          <div>
+            <dt>Vector DB</dt>
+            <dd id="meta-chunks">—</dd>
+          </div>
+          <div>
+            <dt>Model</dt>
+            <dd id="meta-model">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="questions-section" aria-label="Assessment Questions">
+        <div class="section-header">
+          <h2>Assessment (Q1–Q5)</h2>
+          <button id="run-all-btn" type="button" class="btn-secondary btn-sm">Run All</button>
+        </div>
+        <div id="question-list" class="question-list">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <footer class="sidebar-footer">
+        <p class="grounding-note">
+          <strong>Strict Grounding:</strong> Answers are generated exclusively from the indexed PDF. Unavailable facts return <code>[not found]</code>.
+        </p>
+      </footer>
+    </aside>
+
+    <main class="chat-pane">
+      <header class="chat-header">
+        <div>
+          <h2 class="chat-title">Document-Grounded Q&amp;A</h2>
+          <p class="chat-subtitle">Ask any question about the 50-page NovaPay HR Manual</p>
+        </div>
+        <button id="clear-btn" type="button" class="btn-ghost">Clear</button>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+        <div class="empty-state" id="empty-state">
+          <h3>Ready to answer from NovaPay HR Manual</h3>
+          <p>Select an assessment question (Q1–Q5) from the sidebar or ask your own question below.</p>
+        </div>
+      </section>
+
+      <form id="ask-form" class="composer" novalidate>
+        <label for="question-input" class="sr-only">Ask a question about the PDF</label>
+        <input
+          id="question-input"
+          name="question"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask a question from the NovaPay HR Manual..."
+          required
+        >
+        <button id="submit-btn" type="submit" class="btn-primary">
+          <span class="btn-label">Ask</span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
