@@ -103,37 +103,51 @@ python app.py
 
 ---
 
-## 6. Generated Answers with Source References
+## 6. Generated Answers with Source References & UI Output
 
-- **Q1:**  
-  > All Band-3 ESOP grants are governed by a mandatory 1-year (12-month) cliff period, and the total vesting schedule is 4 years (48 months).  
-  **Sources:** `['Page 11 (page_11_chunk_1)']`
+### Full Web UI Overview
 
-- **Q2:**  
-  > `[not found]`  
-  **Sources:** `[]`
+![NovaPay RAG Web UI](assets/ui_overview.png)
 
-- **Q3:**  
-  > The maximum daily hotel lodging reimbursement cap for Tier-1 international cities is $350 USD per night.  
-  **Sources:** `['Page 27 (page_27_chunk_1)']`
+### Individual Questions & Output Answers
 
-- **Q4:**  
-  > Full-time NovaPay employees are entitled to 6 weeks (30 working days) of paid paternity leave, which must be taken within 6 months (26 weeks) of the date of birth or adoption placement.  
-  **Sources:** `['Page 39 (page_39_chunk_1)']`
+#### Q1. What is the cliff period and total vesting schedule for Employee Stock Ownership Plans (ESOPs) granted to Band-3 engineers?
+- **Answer:** All Band-3 ESOP grants are governed by a mandatory 1-year (12-month) cliff period, and the total vesting schedule is 4 years (48 months).
+- **Sources:** `['Page 11 (page_11_chunk_1)']`
 
-- **Q5:**  
-  > `[not found]`  
-  **Sources:** `[]`
+![Q1 Output](assets/q1_output.png)
 
-### UI Output of All 5 Questions (Q1–Q5)
+---
 
-**Q1–Q3 in Web UI:**
+#### Q2. Which items are listed on the 4th-floor cafeteria lunch menu for this Friday?
+- **Answer:** `[not found]`
+- **Sources:** `[]`
 
-![NovaPay RAG Web UI - Output for Q1 to Q3](assets/screenshot_q1_q3.jpg)
+![Q2 Output](assets/q2_output.png)
 
-**Q3–Q5 in Web UI:**
+---
 
-![NovaPay RAG Web UI - Output for Q3 to Q5](assets/screenshot_q3_q5.jpg)
+#### Q3. What is the maximum daily hotel-lodging reimbursement limit, in USD, for employee business travel to Tier-1 international cities?
+- **Answer:** The maximum daily hotel lodging reimbursement cap is $350 USD per night (excluding local occupancy taxes).
+- **Sources:** `['Page 27 (page_27_chunk_1)']`
+
+![Q3 Output](assets/q3_output.png)
+
+---
+
+#### Q4. How many weeks of paid paternity leave are full-time employees entitled to, and within what period after the child's birth must the leave be taken?
+- **Answer:** Full-time employees are entitled to 6 weeks (30 working days) of paid paternity leave, which must be taken within 6 months (26 weeks) of the date of birth or adoption placement.
+- **Sources:** `['Page 39 (page_39_chunk_1)']`
+
+![Q4 Output](assets/q4_output.png)
+
+---
+
+#### Q5. What annual percentage rate (APR) is charged on NovaPay's consumer gold credit card?
+- **Answer:** `[not found]`
+- **Sources:** `[]`
+
+![Q5 Output](assets/q5_output.png)
 
 ---
 
@@ -149,15 +163,7 @@ python app.py
 
 ---
 
-## 8. Execution Output & Screenshots
-
-### Web UI Execution Output (Q1–Q3 & Q3–Q5)
-
-![NovaPay RAG Web UI - Q1 to Q3](assets/screenshot_q1_q3.jpg)
-
-![NovaPay RAG Web UI - Q3 to Q5](assets/screenshot_q3_q5.jpg)
-
-### CLI Evaluation Output (`python main.py --eval questions.json`)
+## 8. CLI Execution Output
 
 ```text
 Q1: What is the cliff period and total vesting schedule for Employee Stock Ownership Plans (ESOPs) granted to Band-3 engineers?
