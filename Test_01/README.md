@@ -125,6 +125,16 @@ python app.py
   > `[not found]`  
   **Sources:** `[]`
 
+### UI Output of All 5 Questions (Q1–Q5)
+
+**Q1–Q3 in Web UI:**
+
+![NovaPay RAG Web UI - Output for Q1 to Q3](assets/screenshot_q1_q3.jpg)
+
+**Q3–Q5 in Web UI:**
+
+![NovaPay RAG Web UI - Output for Q3 to Q5](assets/screenshot_q3_q5.jpg)
+
 ---
 
 ## 7. Expected Answers vs. Actual Generated Answers
